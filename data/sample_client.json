@@ -1,0 +1,21 @@
+{
+  "tenure": 72,
+  "MonthlyCharges": 103.2,
+  "TotalCharges": 7362.9,
+  "SeniorCitizen": 0,
+  "gender": "Female",
+  "Partner": "Yes",
+  "Dependents": "Yes",
+  "PhoneService": "Yes",
+  "MultipleLines": "Yes",
+  "InternetService": "Fiber optic",
+  "OnlineSecurity": "No",
+  "OnlineBackup": "Yes",
+  "DeviceProtection": "Yes",
+  "TechSupport": "No",
+  "StreamingTV": "Yes",
+  "StreamingMovies": "Yes",
+  "Contract": "One year",
+  "PaperlessBilling": "Yes",
+  "PaymentMethod": "Credit card (automatic)"
+}

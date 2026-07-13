@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eazylearning-mlops-churn-notebook-to-api"
+version = "1.0.0"
+description = "EAZY Learning — MLOps churn : du notebook à l'API déployée"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[dependency-groups]
+api = [
+  "scikit-learn==1.6.1",
+  "xgboost==2.1.4",
+  "pandas==2.3.3",
+  "numpy==1.26.4",
+  "joblib==1.5.3",
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.10.4",
+  "python-dotenv==1.2.2",
+]
+dev = [
+    "ipykernel>=7.3.0",
+    "jupyter>=1.1.1",
+    "itables>=2.2.0",
+    "matplotlib>=3.9.0",
+    "plotly>=5.24.0",
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+ui = [
+  "streamlit==1.41.1",
+  "requests==2.32.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
