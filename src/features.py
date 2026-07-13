@@ -59,26 +59,18 @@ def clean_raw_client(raw: dict) -> dict:
 def engineer_features(raw: dict) -> dict:
     """Raw CSV-like → features attendues par le modèle."""
     data = clean_raw_client(raw)
-    # TODO BOOTCAMP :
-    # 1. calculer avg_monthly_total = TotalCharges / max(tenure, 1)
-    avg_monthly_total = data["TotalCharges"] / max(data["tenure"], 1)
-    # 2. calculer optional_services_count = nombre de SERVICE_COLS à "Yes"
-    optional_service_count = sum(
-            1 for col in SERVICE_COLS if data[col] == "Yes"
-        )
 
-    # 3. calculer charge_drift = MonthlyCharges - avg_monthly_total
+    avg_monthly_total = data["TotalCharges"] / max(data["tenure"], 1)
+    optional_services_count = sum(1 for col in SERVICE_COLS if data[col] == "Yes")
     charge_drift = data["MonthlyCharges"] - avg_monthly_total
-    # 4. construire et retourner le dict `engineered` avec tenure, MonthlyCharges,
-    #    SeniorCitizen, OptionalServicesCount, ChargeDrift + toutes les CATEGORICAL_FEATURES
-    engineered= {
+
+    engineered = {
         "tenure": data["tenure"],
         "MonthlyCharges": data["MonthlyCharges"],
         "SeniorCitizen": data["SeniorCitizen"],
-        "OptionalServicesCount": optional_service_count,
+        "OptionalServicesCount": optional_services_count,
         "ChargeDrift": charge_drift,
     }
-
     for col in CATEGORICAL_FEATURES:
         engineered[col] = data[col]
 
