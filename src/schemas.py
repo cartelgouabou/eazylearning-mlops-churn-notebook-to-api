@@ -36,7 +36,7 @@ class RawClientInput(BaseModel):
 
     @model_validator(mode="after")
     def impute_new_client_charges(self) -> "RawClientInput":
-        # TODO BOOTCAMP : si tenure == 0 et TotalCharges == 0,
+        # si tenure == 0 et TotalCharges == 0,
         # imputer TotalCharges avec MonthlyCharges (règle métier vue dans l'EDA)
         if self.tenure ==0 and self.TotalCharges ==0:
             self.TotalCharges = self.MonthlyCharges
